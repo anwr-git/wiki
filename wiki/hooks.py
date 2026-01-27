@@ -1,7 +1,3 @@
-# -*- coding: utf-8 -*-
-from __future__ import unicode_literals
-from . import __version__ as app_version
-
 app_name = "wiki"
 app_title = "Wiki"
 app_publisher = "Frappe"
@@ -11,12 +7,22 @@ app_color = "grey"
 app_email = "developers@frappe.io"
 app_license = "MIT"
 
+add_to_apps_screen = [
+	{
+		"name": "wiki",
+		"logo": "/assets/wiki/images/wiki-logo.png",
+		"title": "Wiki",
+		"route": "/app/wiki",
+		"has_permission": "wiki.utils.check_app_permission",
+	}
+]
+
 page_renderer = "wiki.wiki.doctype.wiki_page.wiki_renderer.WikiPageRenderer"
 
 website_route_rules = [
-    {"from_route": "/<path:wiki_page>/edit", "to_route": "/edit"},
-    {"from_route": "/<path:wiki_page>/new", "to_route": "/new"},
-    {"from_route": "/<path:wiki_page>/revisions", "to_route": "/revisions"},
+	{"from_route": "/<path:wiki_page>/edit-wiki", "to_route": "/edit"},
+	{"from_route": "/<path:wiki_page>/new-wiki", "to_route": "/new"},
+	{"from_route": "/<path:wiki_page>/revisions", "to_route": "/revisions"},
 ]
 
 # Includes in <head>
@@ -69,6 +75,8 @@ website_route_rules = [
 # before_install = "wiki.install.before_install"
 after_install = "wiki.install.after_install"
 
+after_migrate = ["wiki.wiki.doctype.wiki_page.search.build_index_in_background"]
+
 # Desk Notifications
 # ------------------
 # See frappe.core.notifications.get_notification_config
@@ -109,6 +117,12 @@ after_install = "wiki.install.after_install"
 
 # Scheduled Tasks
 # ---------------
+
+scheduler_events = {
+	"cron": {
+		"*/15 * * * *": ["wiki.wiki.doctype.wiki_page.search.build_index_in_background"],
+	},
+}
 
 # scheduler_events = {
 # 	"all": [

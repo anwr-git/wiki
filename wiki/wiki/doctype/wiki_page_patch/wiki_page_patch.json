@@ -6,45 +6,36 @@
  "engine": "InnoDB",
  "field_order": [
   "wiki_page",
-  "message",
   "new_title",
-  "new",
-  "sidebar_edited",
+  "new_sidebar_group",
+  "message",
   "column_break_3",
   "raised_by",
   "status",
   "approved_by",
+  "new",
   "compare_changes_section",
-  "diff",
   "compare",
   "code",
   "orignal_code",
   "new_code",
-  "previews_section",
-  "orignal_preview",
   "new_preview_section_section",
-  "new_preview",
-  "orignal_preview_store",
-  "new_preview_store",
-  "amended_from",
-  "sidebar_section",
-  "new_sidebar_store",
-  "old_sidebar_store",
-  "new_sidebar",
-  "new_sidebar_items"
+  "amended_from"
  ],
  "fields": [
   {
    "fieldname": "wiki_page",
    "fieldtype": "Link",
    "label": "Wiki Page",
-   "options": "Wiki Page"
+   "options": "Wiki Page",
+   "read_only": 1
   },
   {
    "fieldname": "raised_by",
    "fieldtype": "Link",
    "label": "Raised By",
-   "options": "User"
+   "options": "User",
+   "read_only": 1
   },
   {
    "depends_on": "eval:doc.status=='Approved';",
@@ -59,7 +50,7 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Under Review\nChanges Requested\nRejected\nApproved"
+   "options": "Under Review\nChanges Requested\nRejected\nApproved\nDraft"
   },
   {
    "depends_on": "eval: !doc.new; ",
@@ -68,16 +59,10 @@
    "label": "Compare Changes"
   },
   {
-   "fieldname": "diff",
-   "fieldtype": "Text",
-   "hidden": 1,
-   "label": "Diff"
-  },
-  {
    "fieldname": "compare",
    "fieldtype": "HTML",
    "label": "Compare",
-   "options": "<div class=\"mt-6\">\n\t<div class=\"wiki-diff\">\n\t</div>\n</div>"
+   "options": "<div class=\"mt-6\">\n\t<div class=\"wiki-diff like-disabled-input\">\n\t</div>\n</div>"
   },
   {
    "fieldname": "code",
@@ -85,50 +70,13 @@
    "label": "Code"
   },
   {
-   "depends_on": "eval: !doc.new; ",
-   "fieldname": "orignal_code",
-   "fieldtype": "Code",
-   "label": "Orignal Code"
-  },
-  {
    "fieldname": "new_code",
    "fieldtype": "Code",
-   "label": "New Code"
-  },
-  {
-   "depends_on": "eval: !doc.new; ",
-   "fieldname": "previews_section",
-   "fieldtype": "Section Break",
-   "label": "Orignal Preview Section"
-  },
-  {
-   "fieldname": "orignal_preview",
-   "fieldtype": "HTML",
-   "label": "Orignal Preview",
-   "options": "<div id=\"orignal_preview\" style=\"height: 300px; overflow: auto;\"></div>"
+   "label": "New HTML"
   },
   {
    "fieldname": "new_preview_section_section",
-   "fieldtype": "Section Break",
-   "label": "New Preview Section"
-  },
-  {
-   "fieldname": "new_preview",
-   "fieldtype": "HTML",
-   "label": "New Preview",
-   "options": "<div id=\"new_preview\" style=\"height: 300px; overflow: auto;\"></div>"
-  },
-  {
-   "fieldname": "orignal_preview_store",
-   "fieldtype": "Text",
-   "hidden": 1,
-   "label": "Orignal Preview Store"
-  },
-  {
-   "fieldname": "new_preview_store",
-   "fieldtype": "Text",
-   "hidden": 1,
-   "label": "New Preview Store"
+   "fieldtype": "Section Break"
   },
   {
    "fieldname": "amended_from",
@@ -141,7 +89,7 @@
   },
   {
    "fieldname": "message",
-   "fieldtype": "Data",
+   "fieldtype": "Text",
    "label": "Message"
   },
   {
@@ -153,62 +101,41 @@
    "fieldname": "new",
    "fieldtype": "Check",
    "in_list_view": 1,
-   "label": "New"
+   "label": "New",
+   "read_only": 1
   },
   {
    "fieldname": "new_title",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "New Title"
-  },
-  {
-   "depends_on": "eval: doc.sidebar_edited;",
-   "fieldname": "sidebar_section",
-   "fieldtype": "Section Break",
-   "label": "SIdebar"
-  },
-  {
-   "fieldname": "new_sidebar_store",
-   "fieldtype": "Text",
-   "hidden": 1,
-   "label": "New Sidebar Store"
-  },
-  {
-   "fieldname": "new_sidebar",
-   "fieldtype": "HTML",
-   "label": "New Sidebar",
-   "options": "<div style=\"height: 500px; overflow: auto; display: flex;\">\n    <div width=\"50%\">\n        <h2>New Sidebar</h2>\n        <ul id=\"new_sidebar\">. \n\n        </ul>\n    </div>\n\n    <div width=\"50%\">\n        <h2>Old Sidebar</h2>\n        <div id=\"old_sidebar\">. \n\n        </div>\n    </div>\n</div>"
-  },
-  {
-   "fieldname": "old_sidebar_store",
-   "fieldtype": "Text",
-   "hidden": 1,
-   "label": "Old Sidebar Store"
-  },
-  {
-   "fieldname": "new_sidebar_items",
-   "fieldtype": "Code",
-   "hidden": 1,
-   "label": "New Sidebar Items",
+   "label": "New Title",
    "read_only": 1
   },
   {
-   "default": "0",
-   "fieldname": "sidebar_edited",
-   "fieldtype": "Check",
-   "label": "Sidebar Edited"
+   "depends_on": "eval: !doc.new;",
+   "fieldname": "orignal_code",
+   "fieldtype": "Code",
+   "label": "Original HTML"
+  },
+  {
+   "fieldname": "new_sidebar_group",
+   "fieldtype": "Data",
+   "label": "New Sidebar Group",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2021-07-28 21:25:05.163797",
+ "modified": "2023-11-07 10:27:24.234747",
  "modified_by": "Administrator",
  "module": "Wiki",
  "name": "Wiki Page Patch",
  "owner": "Administrator",
  "permissions": [
   {
+   "amend": 1,
+   "cancel": 1,
    "create": 1,
    "delete": 1,
    "email": 1,
@@ -217,7 +144,9 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
+   "select": 1,
    "share": 1,
+   "submit": 1,
    "write": 1
   },
   {
@@ -232,10 +161,31 @@
    "role": "All",
    "share": 1,
    "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Wiki Approver",
+   "select": 1,
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Guest"
   }
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
+ "states": [],
  "title_field": "message",
  "track_changes": 1,
  "track_seen": 1,

@@ -5,42 +5,58 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "message",
   "content",
-  "wiki_page",
-  "raised_by"
+  "section_break_6",
+  "raised_by",
+  "raised_by_username",
+  "wiki_pages",
+  "column_break_vovw",
+  "message"
  ],
  "fields": [
   {
    "fieldname": "message",
-   "fieldtype": "Data",
+   "fieldtype": "Text",
    "label": "Message"
   },
   {
    "fieldname": "content",
    "fieldtype": "Code",
    "label": "Content",
-   "options": "Markdown",
-   "reqd": 1
+   "read_only": 1
   },
   {
-   "fieldname": "wiki_page",
+   "fieldname": "raised_by",
    "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Wiki Page",
-   "options": "Wiki Page",
-   "reqd": 1
+   "label": "Raised By",
+   "options": "User",
+   "read_only": 1
   },
   {
-    "fieldname": "raised_by",
-    "fieldtype": "Link",
-    "label": "Raised By",
-    "options": "User"
-   }
+   "fetch_from": "raised_by.username",
+   "fieldname": "raised_by_username",
+   "fieldtype": "Data",
+   "label": "Raised By Username",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "wiki_pages",
+   "fieldtype": "Table",
+   "label": "Wiki Pages",
+   "options": "Wiki Page Revision Item"
+  },
+  {
+   "fieldname": "column_break_vovw",
+   "fieldtype": "Column Break"
+  }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2021-05-17 11:56:08.260349",
+ "modified": "2023-07-23 00:22:44.919982",
  "modified_by": "Administrator",
  "module": "Wiki",
  "name": "Wiki Page Revision",
@@ -57,11 +73,24 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Wiki Approver",
+   "share": 1,
+   "write": 1
   }
  ],
  "quick_entry": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
+ "states": [],
  "title_field": "message",
  "track_changes": 1
 }
